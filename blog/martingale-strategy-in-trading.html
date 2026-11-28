@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Martingale Strategy in Trading (Why It Blows Up) | Josh Molnar</title>
+  <meta name="description" content="The martingale strategy in trading means doubling your size after every loss. Here is how it works, why it feels safe, and why it ends accounts." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/martingale-strategy-in-trading.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Martingale Strategy in Trading (Why It Blows Up)" />
+  <meta property="og:description" content="Doubling down after every loss wins small almost every time. Then one bad streak takes everything back at once." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/martingale-strategy-in-trading.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/martingale-strategy-in-trading.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Martingale Strategy in Trading (Why It Blows Up)" />
+  <meta name="twitter:description" content="Doubling down after every loss wins small almost every time. Then one bad streak takes everything back at once." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/martingale-strategy-in-trading.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Martingale Strategy in Trading (Why It Blows Up)",
+    "image": "https://joshmolnar.com/assets/blog/martingale-strategy-in-trading.jpg",
+    "description": "The martingale strategy in trading means doubling your size after every loss. Here is how it works, why it feels safe, and why it ends accounts.",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/martingale-strategy-in-trading.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the martingale strategy work in trading?", "acceptedAnswer": {"@type": "Answer", "text": "It wins small amounts most of the time, which makes it look like it works. But one long losing streak creates a loss big enough to wipe out all those wins and often the whole account."}}, {"@type": "Question", "name": "Why is the martingale strategy so risky?", "acceptedAnswer": {"@type": "Answer", "text": "Because your trade size doubles after every loss, the money at risk grows very fast. After seven losses in a row starting at 100 dollars, you are down 12,700 dollars and need to risk 12,800 more just to win 100."}}, {"@type": "Question", "name": "Is averaging down the same as martingale?", "acceptedAnswer": {"@type": "Answer", "text": "It is a close cousin. Both mean adding risk because a trade went against you, and both can turn a small, normal loss into a very large one."}}, {"@type": "Question", "name": "Can you use martingale on a prop firm account?", "acceptedAnswer": {"@type": "Answer", "text": "It is a poor fit. Funded accounts have a daily loss limit and a floor under the account, and doubling after losses tends to hit those limits within a few trades. Read your firm's rules before you try any sizing method."}}, {"@type": "Question", "name": "What is a safer alternative to martingale?", "acceptedAnswer": {"@type": "Answer", "text": "Risk the same small, fixed slice of your account on every trade, and never raise your size because you lost. No approach removes risk, but fixed sizing keeps a losing streak survivable."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>Martingale Strategy in Trading (Why It Blows Up)</h1>
+          <div class="meta">By Josh Molnar &middot; November 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/martingale-strategy-in-trading.jpg" alt="Branded card about the martingale strategy in trading and the risk of doubling trade size after losses" />
+          </figure>
+<p>Every few months someone I mentor shows me a system that almost never loses. The results look amazing. Then I ask one question. What do you do after a losing trade? The answer is nearly always the same. They double the size and go again. That is the martingale strategy in trading, and it is one of the oldest traps there is. I want to show you how it works, why it feels so safe, and why it ends accounts.</p>
+
+<h2>What is the martingale strategy in trading?</h2>
+<p>The martingale strategy comes from gambling. The idea is simple. Every time you lose, you double your next bet. When you finally win, that one win pays back every loss before it and leaves you a small profit. Then you go back to your starting size and begin again.</p>
+<p>Picture a coin flip game. You bet 100 dollars on heads and lose. So you bet 200 and lose again. So you bet 400. If that one wins, you get back the 300 you lost and you are up 100. It looks like a machine that prints small wins.</p>
+<p>In trading it wears different clothes. Some people double their size on the very next trade after a loss. Others keep adding to a trade that is already losing, hoping for a small bounce to get out even. Different outfit, same idea. You are raising your risk because you lost.</p>
+
+<h2>Why it feels like it cannot lose</h2>
+<p>Here is what makes this so sticky. It really does win most of the time. You can go weeks without a losing day. Your account climbs in a smooth, pretty line. Every scary moment ends with a win, so your brain learns that doubling down always works.</p>
+<p>It also leans on a belief that feels true and is not. After four losses in a row, a win feels due. It is not due. The market does not keep score of your last few trades. I wrote a whole piece on <a href='/blog/gamblers-fallacy-in-trading.html'>the gambler&rsquo;s fallacy</a> because this one belief costs traders so much money.</p>
+
+<h2>The math that ends the account</h2>
+<p>Now let us follow the doubling a little further. Start by risking 100 dollars and double after every loss.</p>
+<ul>
+<li>Loss 1 costs 100 dollars.</li>
+<li>Loss 2 costs 200.</li>
+<li>Loss 3 costs 400.</li>
+<li>Loss 4 costs 800.</li>
+<li>Loss 5 costs 1,600.</li>
+<li>Loss 6 costs 3,200.</li>
+<li>Loss 7 costs 6,400.</li>
+</ul>
+<p>After seven losses in a row you are down 12,700 dollars. To keep the system going, your next trade has to risk 12,800 more. And remember what you are playing for. If that trade wins, your total profit is 100 dollars. You are risking a car to win a nice dinner.</p>
+<p>Seven losses in a row sounds rare. On a pure coin flip it happens about 1 time in 128. But you are not taking one shot. You are taking hundreds of trades a year, so sooner or later you will meet that streak. Every strategy has <a href='/blog/losing-streak-trading.html'>losing streaks</a>, including mine. With normal sizing, a streak is a bad week. With martingale, a streak is the end.</p>
+<p>That is the real trade you are making. You collect many small wins, and in return you accept one loss big enough to erase all of them. The small wins come first, which is why it feels like it works.</p>
+
+<h2>Why it is even worse in real markets</h2>
+<p>The coin flip version only works on paper if you have endless money and no limits. Real trading gives you neither.</p>
+<ul>
+<li><strong>Your account has a bottom.</strong> The doubling grows faster than any normal account can follow. You run out of money before the win shows up.</li>
+<li><strong>Markets trend.</strong> A coin has no memory, but a market can fall for days without a real bounce. Adding to a loser in a strong trend is like bailing out a boat with the hole still open.</li>
+<li><strong>Costs grow with size.</strong> Bigger trades mean bigger fees and worse fills, so even the win pays back less than the math says.</li>
+<li><strong>Funded accounts have hard limits.</strong> If you trade <a href='/prop-firm-trading.html'>prop firm accounts</a>, there is a daily loss limit and a floor under the account. Doubling after losses runs straight into both, usually within a few trades.</li>
+</ul>
+
+<h2>What I do instead</h2>
+<p>My rule is the opposite of martingale. A loss never earns a bigger trade. I risk the same small slice of the account on every trade, win or lose. If I am losing more than usual, I trade smaller or I stop for the day.</p>
+<p>I do sometimes add to a trade, but only one that is already winning, and only with my stop moved so the total risk stays inside my normal limit. Adding to winners and adding to losers look alike on a chart. They are opposites in practice.</p>
+<p>This is less exciting than a system that wins nearly every day. It is also the reason a bad streak costs me a slice and not the whole account. If you want to stay in this long enough to <a href='/trading-for-a-living.html'>trade for a living</a>, the first job is making sure no single streak can take you out. Boring sizing does that. Doubling down does the reverse.</p>
+
+<h2>The bottom line</h2>
+<p>The martingale strategy does not remove risk. It hides it. It trades a steady stream of small wins for one giant loss, and the giant loss always arrives eventually. If a system only works because you get bigger every time you are wrong, it is not a system. It is a countdown.</p>
+          <h2>Common questions</h2>
+          <h3>Does the martingale strategy work in trading?</h3>
+          <p>It wins small amounts most of the time, which makes it look like it works. But one long losing streak creates a loss big enough to wipe out all those wins and often the whole account.</p>
+          <h3>Why is the martingale strategy so risky?</h3>
+          <p>Because your trade size doubles after every loss, the money at risk grows very fast. After seven losses in a row starting at 100 dollars, you are down 12,700 dollars and need to risk 12,800 more just to win 100.</p>
+          <h3>Is averaging down the same as martingale?</h3>
+          <p>It is a close cousin. Both mean adding risk because a trade went against you, and both can turn a small, normal loss into a very large one.</p>
+          <h3>Can you use martingale on a prop firm account?</h3>
+          <p>It is a poor fit. Funded accounts have a daily loss limit and a floor under the account, and doubling after losses tends to hit those limits within a few trades. Read your firm's rules before you try any sizing method.</p>
+          <h3>What is a safer alternative to martingale?</h3>
+          <p>Risk the same small, fixed slice of your account on every trade, and never raise your size because you lost. No approach removes risk, but fixed sizing keeps a losing streak survivable.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/gamblers-fallacy-in-trading.html">Gambler's Fallacy in Trading: You Are Not Due a Win</a></li>
+            <li><a href="/blog/risk-of-ruin-trading.html">Risk of Ruin in Trading: The Math of Survival</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>

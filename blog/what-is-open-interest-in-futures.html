@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Is Open Interest in Futures? A Simple Guide | Josh Molnar</title>
+  <meta name="description" content="What is open interest in futures? A plain English guide to what the number counts, how it differs from volume, and how I actually use it." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/what-is-open-interest-in-futures.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What Is Open Interest in Futures? A Simple Guide" />
+  <meta property="og:description" content="Volume tells you how busy the table was tonight. Open interest tells you how many chips are still on it." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/what-is-open-interest-in-futures.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/what-is-open-interest-in-futures.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Is Open Interest in Futures? A Simple Guide" />
+  <meta name="twitter:description" content="Volume tells you how busy the table was tonight. Open interest tells you how many chips are still on it." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/what-is-open-interest-in-futures.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Is Open Interest in Futures? A Simple Guide",
+    "image": "https://joshmolnar.com/assets/blog/what-is-open-interest-in-futures.jpg",
+    "description": "What is open interest in futures? A plain English guide to what the number counts, how it differs from volume, and how I actually use it.",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/what-is-open-interest-in-futures.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does open interest mean in futures?", "acceptedAnswer": {"@type": "Answer", "text": "Open interest is the number of futures contracts that are still open and have not been closed out. It is a head count of live bets, not a dollar amount."}}, {"@type": "Question", "name": "What is the difference between open interest and volume?", "acceptedAnswer": {"@type": "Answer", "text": "Volume counts how many contracts traded during the day and starts over at zero each day. Open interest counts how many contracts are still open and carries over from one day to the next."}}, {"@type": "Question", "name": "Is high open interest bullish or bearish?", "acceptedAnswer": {"@type": "Answer", "text": "Neither. Every open contract has one buyer and one seller, so high open interest only tells you a lot of bets are open, not which side is right."}}, {"@type": "Question", "name": "Does open interest go up when someone sells?", "acceptedAnswer": {"@type": "Answer", "text": "Only if it is a new seller meeting a new buyer, which creates a new contract. If both traders are closing out, open interest goes down, and if the contract just changes hands it stays the same."}}, {"@type": "Question", "name": "Can day traders use open interest?", "acceptedAnswer": {"@type": "Answer", "text": "It can help as background and for choosing the busiest contract to trade. In regular futures the official number updates once a day, so it is too slow to time a short trade."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>What Is Open Interest in Futures? A Simple Guide</h1>
+          <div class="meta">By Josh Molnar &middot; December 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/what-is-open-interest-in-futures.jpg" alt="Branded card for a plain English guide explaining open interest in futures and how it differs from volume" />
+          </figure>
+<p>The first time I looked at a futures quote page, I saw two numbers sitting side by side that looked like the same thing. One was volume. The other was open interest. They are not the same, and mixing them up leads to bad reads of the market. So what is open interest in futures? It is the number of contracts that are still open right now. Think of it as a head count of bets that have not been settled yet. Here is the simple version, and how I actually use it.</p>
+
+<h2>What is open interest in futures, in plain words</h2>
+<p>Every <a href='/blog/what-is-a-futures-contract.html'>futures contract</a> has two sides. One trader is betting the price goes up. Another trader is betting it goes down. When those two make a brand new deal, one new contract exists, and open interest goes up by one. Later, when both of them close out, that contract is gone, and open interest goes down by one.</p>
+<p>So open interest is a running count of live contracts. It is not a dollar amount. It is also not buyers minus sellers. Every open contract has exactly one buyer and one seller, so the count can never tell you there are more buyers than sellers. There never are.</p>
+
+<h2>Open interest vs volume</h2>
+<p>This is the part that trips most people up. <a href='/blog/what-is-volume-in-trading.html'>Volume</a> counts how many contracts traded today. Open interest counts how many are still open.</p>
+<p>Picture a poker table. Volume is how many hands were played tonight. Open interest is how many chips are still sitting on the table. The same small pile of chips can go back and forth for a hundred hands. That is a lot of volume, and the pile on the table never grew.</p>
+<p>Two more differences are worth knowing.</p>
+<ul>
+<li>Volume starts over at zero every day. Open interest carries over from one day to the next.</li>
+<li>Volume updates all day long. In regular futures, the official open interest count comes out once a day, after the exchange adds everything up.</li>
+</ul>
+
+<h2>What makes open interest go up or down</h2>
+<p>There are only three things that can happen when a trade goes through.</p>
+<ul>
+<li><strong>A new buyer meets a new seller.</strong> A new contract is born. Open interest goes up by one.</li>
+<li><strong>A trader who is getting out trades with another trader who is getting out.</strong> A contract disappears. Open interest goes down by one.</li>
+<li><strong>A trader who is getting out trades with someone who is getting in.</strong> The contract just changes hands. Open interest stays the same.</li>
+</ul>
+<p>That third one is why a very busy day can end with open interest right where it started. Lots of contracts changed hands. Very few new ones were made.</p>
+
+<h2>What rising and falling open interest can tell you</h2>
+<p>Here is the common way traders read it. When price is moving and open interest is rising, new traders are stepping in and placing fresh bets behind the move. When price is moving and open interest is falling, the move is mostly people closing old bets, and it can run out of fuel once they are done.</p>
+<p>I want to be honest about how far that goes. It is a clue. It is not a signal. I have watched plenty of moves with rising open interest turn around hard. The number tells you that new bets were made. It does not tell you who is right. Every new contract has one side that ends up wrong.</p>
+
+<h2>How I actually use open interest</h2>
+<p>I day trade index futures, and my trades last minutes to hours. A number that updates once a day is far too slow to time an entry. So I use it for two plain jobs.</p>
+<ul>
+<li><strong>Picking which contract to trade.</strong> Futures contracts expire. As that date gets close, traders move to the next contract, and you can watch open interest drain from the old one into the new one. I trade the one where the crowd is, because a busy contract is easier to get in and out of at a fair price. I cover that switch in my post on the <a href='/blog/what-is-a-futures-rollover.html'>futures rollover</a>.</li>
+<li><strong>Background, not a trigger.</strong> A big jump in open interest near a price tells me a lot of traders just made new bets there. Some of them will be stuck on the wrong side. That is good to know. It is never the reason I take a trade.</li>
+</ul>
+<p>Crypto is a little different. Many crypto exchanges show open interest updating live, and a big pile of new bets made with borrowed money can come apart fast. It is one more reason I keep my size small when I am <a href='/day-trading-crypto.html'>day trading crypto</a>.</p>
+
+<h2>The mistakes I see beginners make</h2>
+<ul>
+<li><strong>Thinking high open interest means price will go up.</strong> It only means many contracts are open. Half of those traders are betting on down.</li>
+<li><strong>Treating it like volume.</strong> One counts trades. The other counts open bets.</li>
+<li><strong>Building a five minute strategy on a once a day number.</strong> The tool does not fit the job.</li>
+</ul>
+
+<h2>The bottom line</h2>
+<p>Open interest is a head count of the bets still on the table. It is useful background and a poor trigger. No single number on a quote page will make someone a winning trader, and most people who try trading lose money. What keeps me in the game is boring. I take small risk, I follow a plan I wrote down, and I do the same thing every day. That is the real work of <a href='/trading-for-a-living.html'>trading for a living</a>.</p>
+          <h2>Common questions</h2>
+          <h3>What does open interest mean in futures?</h3>
+          <p>Open interest is the number of futures contracts that are still open and have not been closed out. It is a head count of live bets, not a dollar amount.</p>
+          <h3>What is the difference between open interest and volume?</h3>
+          <p>Volume counts how many contracts traded during the day and starts over at zero each day. Open interest counts how many contracts are still open and carries over from one day to the next.</p>
+          <h3>Is high open interest bullish or bearish?</h3>
+          <p>Neither. Every open contract has one buyer and one seller, so high open interest only tells you a lot of bets are open, not which side is right.</p>
+          <h3>Does open interest go up when someone sells?</h3>
+          <p>Only if it is a new seller meeting a new buyer, which creates a new contract. If both traders are closing out, open interest goes down, and if the contract just changes hands it stays the same.</p>
+          <h3>Can day traders use open interest?</h3>
+          <p>It can help as background and for choosing the busiest contract to trade. In regular futures the official number updates once a day, so it is too slow to time a short trade.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/what-is-volume-in-trading.html">What Is Volume in Trading? A Simple Guide</a></li>
+            <li><a href="/blog/what-is-a-futures-contract.html">What Is a Futures Contract? A Simple Explanation</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>

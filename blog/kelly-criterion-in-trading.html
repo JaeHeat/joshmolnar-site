@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Is the Kelly Criterion in Trading? Why I Bet Less | Josh Molnar</title>
+  <meta name="description" content="What is the Kelly criterion in trading? A plain English guide to the bet size formula, a worked example, and why I risk far less than it says." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/kelly-criterion-in-trading.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What Is the Kelly Criterion in Trading? Why I Bet Less" />
+  <meta property="og:description" content="The Kelly formula tells you the biggest bet that still makes sense. Most traders treat it like a target. I treat it like a ceiling." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/kelly-criterion-in-trading.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/kelly-criterion-in-trading.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Is the Kelly Criterion in Trading? Why I Bet Less" />
+  <meta name="twitter:description" content="The Kelly formula tells you the biggest bet that still makes sense. Most traders treat it like a target. I treat it like a ceiling." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/kelly-criterion-in-trading.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Is the Kelly Criterion in Trading? Why I Bet Less",
+    "image": "https://joshmolnar.com/assets/blog/kelly-criterion-in-trading.jpg",
+    "description": "What is the Kelly criterion in trading? A plain English guide to the bet size formula, a worked example, and why I risk far less than it says.",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/kelly-criterion-in-trading.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Kelly criterion in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "It is a formula that tells you how much of your account to bet when the odds are in your favor. It uses how often you win and how big your wins are next to your losses."}}, {"@type": "Question", "name": "Should day traders use the Kelly criterion?", "acceptedAnswer": {"@type": "Answer", "text": "I use it as a ceiling, not a target. The full Kelly number is usually far too big for real trading because nobody knows their true win rate, so I risk a small fixed slice of the account instead."}}, {"@type": "Question", "name": "What is half Kelly?", "acceptedAnswer": {"@type": "Answer", "text": "Half Kelly means betting half of what the formula suggests. You give up some growth speed in exchange for a much smoother ride and more room for being wrong about your numbers."}}, {"@type": "Question", "name": "What does a negative Kelly number mean?", "acceptedAnswer": {"@type": "Answer", "text": "It means the math sees no edge in your numbers. No bet size fixes a strategy that loses on average, so the answer is to stop and work on the strategy."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>What Is the Kelly Criterion in Trading? Why I Bet Less</h1>
+          <div class="meta">By Josh Molnar &middot; December 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/kelly-criterion-in-trading.jpg" alt="Branded card for a plain English guide to bet sizing with the Kelly criterion in trading" />
+          </figure>
+<p>Sooner or later every trader who likes numbers runs into the same question. What is the Kelly criterion in trading, and should I be using it to size my trades? The short version is simple. It is a formula that answers one question. If the odds are in your favor, how much of your account should you bet? It is a smart idea with a real history. It is also one of the easiest ways I know to bet too big while feeling clever about it.</p>
+
+<h2>What is the Kelly criterion in trading, in plain English?</h2>
+<p>The formula comes from John Kelly, a scientist at Bell Labs, who published it in 1956. Gamblers picked it up first, and traders followed.</p>
+<p>The idea goes like this. Bet too small and your account grows slower than it could. Bet too big and one bad run wipes you out. Somewhere in between sits a bet size that grows the account fastest over a very long time. The Kelly criterion is the math that finds that spot.</p>
+<p>So it is not a strategy. It will not find you a trade. It only speaks up after you already have an edge, and it tells you how hard to press it.</p>
+
+<h2>The Kelly formula with a simple example</h2>
+<p>The version most traders use needs only two numbers.</p>
+<ul>
+<li><strong>How often you win.</strong> Out of 100 trades, how many are winners?</li>
+<li><strong>How big your wins are next to your losses.</strong> If you make 200 dollars on a winner and lose 100 dollars on a loser, that number is 2.</li>
+</ul>
+<p>Then the math is three small steps. Take how often you win. Take how often you lose and divide it by the second number. Subtract.</p>
+<p>Here is an example. Say you win half your trades, and your winners are twice the size of your losers. You win 50 percent of the time and lose 50 percent of the time. Fifty divided by 2 is 25. Fifty minus 25 is 25. The formula says to risk 25 percent of your account on every trade.</p>
+<p>Read that again. A quarter of the account on one trade. That is the moment most people should start to feel uneasy, and the feeling is correct.</p>
+
+<h2>Why the full Kelly number is too big for real trading</h2>
+<p>The formula is not wrong. It just assumes things that are not true for you or for me.</p>
+<p><strong>It assumes you know your real numbers.</strong> A coin has a known chance of landing heads. Your strategy does not come with a label. Your win rate is a guess built from past trades, and guesses run hot. Take the same example and say your true win rate is 40 percent instead of 50. Now the formula says 10 percent, not 25. You were off by a little on one input and you ended up betting two and a half times too much. Betting more than the true Kelly number raises your chance of blowing up the account. This is why I care so much about knowing my real numbers, which I cover in my guide to <a href='/blog/what-is-trading-expectancy.html'>trading expectancy</a>.</p>
+<p><strong>It assumes you can sit through the ride.</strong> Risk 25 percent a trade and lose four in a row, and about two thirds of your account is gone. With a 50 percent win rate, four losses in a row is not rare. It is about a 1 in 16 event for any four trades you take. The formula does not care, because on paper you recover in the long run. A real person watching that happen does not calmly keep clicking. They quit, or they do something worse.</p>
+<p><strong>It assumes the game never changes.</strong> Markets shift. A setup that worked last year can go quiet this year. The formula has no idea.</p>
+
+<h2>How I actually use it</h2>
+<p>I treat the Kelly number as a ceiling, never as a target. It marks the line where more risk stops helping and starts hurting. Everything sensible lives well below that line.</p>
+<p>Many traders who like the formula use half of it, or a quarter of it. You give up some speed and get a much smoother ride in return. I go further than that. I risk the same small slice of the account on every trade, around 1 percent, which is the approach I lay out in <a href='/blog/how-much-to-risk-per-trade.html'>how much to risk per trade</a>. Next to a Kelly number of 25, that looks tiny. That is the point. I would rather grow slowly and be wrong about my win rate than grow fast and need to be right.</p>
+<p>On a funded account the choice is made for you. The firm sets a floor under the account, and if you touch it the account is closed. A Kelly sized bet could hit that floor in one or two trades. I explain how those rules work in my guide to <a href='/prop-firm-trading.html'>prop firm trading</a>.</p>
+<p>Where the formula earns its keep is as a quick honesty test. Run your real numbers through it. If the answer is zero or below zero, the math is telling you there is no edge to press, and no bet size will fix that.</p>
+
+<h2>The bottom line</h2>
+<p>The Kelly criterion is a good idea that asks for more certainty than any trader has. Use it to see the upper limit, then stay far under it. Small, steady risk is boring. Boring is what keeps you around long enough to find out whether your edge is real. Most traders lose money, and betting too big is one of the fastest ways to join them. If you want the bigger picture of how risk fits into doing this as a job, start with my page on <a href='/trading-for-a-living.html'>trading for a living</a>.</p>
+          <h2>Common questions</h2>
+          <h3>What is the Kelly criterion in simple terms?</h3>
+          <p>It is a formula that tells you how much of your account to bet when the odds are in your favor. It uses how often you win and how big your wins are next to your losses.</p>
+          <h3>Should day traders use the Kelly criterion?</h3>
+          <p>I use it as a ceiling, not a target. The full Kelly number is usually far too big for real trading because nobody knows their true win rate, so I risk a small fixed slice of the account instead.</p>
+          <h3>What is half Kelly?</h3>
+          <p>Half Kelly means betting half of what the formula suggests. You give up some growth speed in exchange for a much smoother ride and more room for being wrong about your numbers.</p>
+          <h3>What does a negative Kelly number mean?</h3>
+          <p>It means the math sees no edge in your numbers. No bet size fixes a strategy that loses on average, so the answer is to stop and work on the strategy.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/risk-of-ruin-trading.html">Risk of Ruin in Trading: The Math of Survival</a></li>
+            <li><a href="/blog/how-much-to-risk-per-trade.html">How Much Should You Risk Per Trade? The 1% Rule</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>

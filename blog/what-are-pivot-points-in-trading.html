@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Are Pivot Points in Trading? A Plain Guide | Josh Molnar</title>
+  <meta name="description" content="What are pivot points in trading? A plain-English guide to the math, how day traders use them, and the honest limits of these daily levels." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/what-are-pivot-points-in-trading.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What Are Pivot Points in Trading? A Plain Guide" />
+  <meta property="og:description" content="Pivot points are a map, not a signal. Here is how I think about them." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/what-are-pivot-points-in-trading.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/what-are-pivot-points-in-trading.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Are Pivot Points in Trading? A Plain Guide" />
+  <meta name="twitter:description" content="Pivot points are a map, not a signal. Here is how I think about them." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/what-are-pivot-points-in-trading.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Are Pivot Points in Trading? A Plain Guide",
+    "image": "https://joshmolnar.com/assets/blog/what-are-pivot-points-in-trading.jpg",
+    "description": "What are pivot points in trading? A plain-English guide to the math, how day traders use them, and the honest limits of these daily levels.",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/what-are-pivot-points-in-trading.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are pivot points in trading?", "acceptedAnswer": {"@type": "Answer", "text": "Pivot points are price levels calculated from the prior day&rsquo;s high, low, and close. They give a center line plus support and resistance lines that stay fixed for the whole day."}}, {"@type": "Question", "name": "How do you calculate a pivot point?", "acceptedAnswer": {"@type": "Answer", "text": "Add yesterday&rsquo;s high, low, and close, then divide by 3. R1 is two times the pivot minus the low, and S1 is two times the pivot minus the high."}}, {"@type": "Question", "name": "Do pivot points work for day trading?", "acceptedAnswer": {"@type": "Answer", "text": "They can be a useful map of where to pay attention, but price often cuts straight through them. Treat them as reference lines and test them in your own market before trusting them."}}, {"@type": "Question", "name": "Which pivot point type is best?", "acceptedAnswer": {"@type": "Answer", "text": "No version is proven best. Classic floor pivots are the most common, and the important part is picking one type and using it consistently."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>What Are Pivot Points in Trading? A Plain Guide</h1>
+          <div class="meta">By Josh Molnar &middot; December 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/what-are-pivot-points-in-trading.jpg" alt="Branded card explaining pivot points in trading with support and resistance levels" />
+          </figure>
+<p>What are pivot points in trading? They are a handful of price levels you work out before the market opens, using nothing but yesterday&rsquo;s high, low, and close. Many day traders keep them on their chart as a rough map of where price might stall or speed up. I want to explain them in plain English, show you the simple math, and be honest about what they can and cannot do.</p>
+
+<h2>What pivot points are, in plain English</h2>
+<p>Picture yesterday&rsquo;s price action as a box. The top of the box is the high, the bottom is the low, and the close is where price finished. Pivot points take those three numbers and turn them into a center line plus a few lines above and below it.</p>
+<ul>
+<li><strong>The pivot</strong> is the middle line. Think of it as yesterday&rsquo;s fair middle.</li>
+<li><strong>R1, R2, and R3</strong> sit above it. The R stands for resistance, a spot where price might run out of steam on the way up.</li>
+<li><strong>S1, S2, and S3</strong> sit below it. The S stands for support, a spot where price might find buyers on the way down.</li>
+</ul>
+<p>The key thing is that these lines do not move during the day. You draw them once in the morning and they stay put until tomorrow. That makes them very different from tools that wiggle with every candle.</p>
+
+<h2>How to calculate pivot points</h2>
+<p>The classic version, often called floor trader pivots, uses simple arithmetic. You do not need to do it by hand, since almost every charting platform draws them for you. But knowing the math takes the mystery out of it.</p>
+<ol>
+<li><strong>Pivot</strong> = (yesterday&rsquo;s high + low + close) divided by 3.</li>
+<li><strong>R1</strong> = (2 times the pivot) minus yesterday&rsquo;s low.</li>
+<li><strong>S1</strong> = (2 times the pivot) minus yesterday&rsquo;s high.</li>
+<li><strong>R2</strong> = the pivot plus yesterday&rsquo;s full range (high minus low).</li>
+<li><strong>S2</strong> = the pivot minus yesterday&rsquo;s full range.</li>
+</ol>
+<p>Here is a quick example with round numbers. Say yesterday&rsquo;s high was 110, the low was 100, and the close was 105. The pivot is 315 divided by 3, which is 105. R1 is 210 minus 100, so 110. S1 is 210 minus 110, so 100. R2 is 105 plus 10, so 115. S2 is 105 minus 10, so 95.</p>
+<p>There are other versions too, like Woodie, Camarilla, and Fibonacci pivots. They tweak the math to give slightly different lines. None of them is magic. Pick one and stick with it so your levels stay consistent.</p>
+
+<h2>How day traders use pivot points</h2>
+<p>Traders tend to use the levels in two opposite ways, which tells you something on its own.</p>
+<ul>
+<li><strong>As a bounce spot.</strong> Price drops into S1, slows down, and buyers step in. Some traders look for a long trade there with a stop just below the level.</li>
+<li><strong>As a break spot.</strong> Price pushes through R1 and keeps going. Some traders treat that as a sign the day wants to trend and trade in that direction.</li>
+<li><strong>As a day filter.</strong> If price spends the morning above the pivot, the day leans up. If it sits below, the day leans down. It is a quick read on which side has control.</li>
+</ul>
+<p>Pivots are just one flavor of the bigger idea of <a href='/blog/what-is-support-and-resistance.html'>support and resistance</a>. They work best when they line up with something else you already watch, like yesterday&rsquo;s high or the opening range. Two reasons pointing at the same price beats one.</p>
+
+<h2>The honest limits of pivot points</h2>
+<p>I want to be straight with you here. A pivot line is a number from a formula. It does not know anything about today&rsquo;s news, today&rsquo;s buyers, or today&rsquo;s sellers.</p>
+<p>Price will often slice right through a pivot level like it is not there. And because there are seven lines on the chart, price is almost always near one of them. That makes it very easy to look back and think they worked perfectly. They did not. Your eyes just found the lines that fit and ignored the ones that did not.</p>
+<p>So I never treat a pivot as a reason to trade on its own. A level tells you where to pay attention. It does not tell you what to do. The trade still needs a setup, a stop, and a size that fits your risk plan.</p>
+
+<h2>How I would use pivot points</h2>
+<p>If you want to try them, keep it simple and keep score.</p>
+<ol>
+<li><strong>Use one version.</strong> The classic floor pivots are fine. Do not stack three kinds of pivots on one chart.</li>
+<li><strong>Show only the closest lines.</strong> The pivot, R1, and S1 are usually plenty for a day trader. Clutter makes you see trades that are not there.</li>
+<li><strong>Write down what happens.</strong> Every time price touches a level, note whether it bounced or broke. After a few weeks you will know if these lines mean anything in the market you trade.</li>
+<li><strong>Keep your risk the same.</strong> A trade at a pivot level gets the same small risk as any other trade. No exceptions.</li>
+</ol>
+<p>That last point matters most. Levels come and go, but the habits that keep you trading long enough to learn are the same ones I describe in my guide to <a href='/trading-for-a-living.html'>trading for a living</a>. If you mostly trade fast intraday markets, my notes on <a href='/day-trading-crypto.html'>day trading crypto</a> cover how levels fit into a real session.</p>
+
+<h2>The bottom line</h2>
+<p>Pivot points are a free, simple way to put a few reference lines on your chart before the open. They are useful as a map. They are not a signal, and they are not an edge by themselves. Treat them as a place to look, test them in your own market, and let your process decide the trade.</p>
+          <h2>Common questions</h2>
+          <h3>What are pivot points in trading?</h3>
+          <p>Pivot points are price levels calculated from the prior day&rsquo;s high, low, and close. They give a center line plus support and resistance lines that stay fixed for the whole day.</p>
+          <h3>How do you calculate a pivot point?</h3>
+          <p>Add yesterday&rsquo;s high, low, and close, then divide by 3. R1 is two times the pivot minus the low, and S1 is two times the pivot minus the high.</p>
+          <h3>Do pivot points work for day trading?</h3>
+          <p>They can be a useful map of where to pay attention, but price often cuts straight through them. Treat them as reference lines and test them in your own market before trusting them.</p>
+          <h3>Which pivot point type is best?</h3>
+          <p>No version is proven best. Classic floor pivots are the most common, and the important part is picking one type and using it consistently.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/what-is-support-and-resistance.html">What Is Support and Resistance in Trading?</a></li>
+            <li><a href="/blog/what-is-vwap-in-trading.html">What Is VWAP in Trading?</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curve Fitting in Trading: Why Perfect Backtests Fail | Josh Molnar</title>
+  <meta name="description" content="Curve fitting in trading explained simply. Why a strategy tuned to look perfect on past charts falls apart live, the warning signs, and how to avoid it." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/curve-fitting-in-trading.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Curve Fitting in Trading: Why Perfect Backtests Fail" />
+  <meta property="og:description" content="A perfect backtest is usually a strategy that memorized the past. Here is how to tell, and how I avoid it." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/curve-fitting-in-trading.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/curve-fitting-in-trading.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Curve Fitting in Trading: Why Perfect Backtests Fail" />
+  <meta name="twitter:description" content="A perfect backtest is usually a strategy that memorized the past. Here is how to tell, and how I avoid it." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/curve-fitting-in-trading.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Curve Fitting in Trading: Why Perfect Backtests Fail",
+    "image": "https://joshmolnar.com/assets/blog/curve-fitting-in-trading.jpg",
+    "description": "Curve fitting in trading explained simply. Why a strategy tuned to look perfect on past charts falls apart live, the warning signs, and how to avoid it.",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/curve-fitting-in-trading.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is curve fitting in trading?", "acceptedAnswer": {"@type": "Answer", "text": "Curve fitting is tuning a strategy so closely to past price data that it matches random noise instead of a real pattern. It looks great in a backtest and usually fails on new data."}}, {"@type": "Question", "name": "Is curve fitting the same as overfitting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, traders use the two terms for the same problem. Both mean a strategy that memorized the past instead of learning something that repeats."}}, {"@type": "Question", "name": "How do you know if a trading strategy is overfit?", "acceptedAnswer": {"@type": "Answer", "text": "Watch for oddly exact settings that break when nudged, lots of rules, a results line with almost no losing streaks, and rules you cannot explain. The best test is running it once on data you kept hidden while building it."}}, {"@type": "Question", "name": "How do you avoid curve fitting a backtest?", "acceptedAnswer": {"@type": "Answer", "text": "Start from an idea that makes sense, keep the rules few, test nearby settings, and save part of your data for one final untouched check. Then expect live results to come in worse than the test."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>Curve Fitting in Trading: Why Perfect Backtests Fail</h1>
+          <div class="meta">By Josh Molnar &middot; December 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/curve-fitting-in-trading.jpg" alt="Branded card about curve fitting in trading and why strategies tuned to past charts break on new data" />
+          </figure>
+<p>Curve fitting in trading is the most expensive mistake I see smart people make. It happens when you keep tweaking a strategy until it looks perfect on past charts. The backtest looks amazing. Then you trade it with real money and it falls apart. The strategy never had an edge. It just memorized the past.</p>
+<p>I test every idea I trade, and I throw out far more than I keep. Most of the ones I throw out were curve fit, often by me, before I caught it. Here is the plain version of what it is, how to spot it, and how I guard against it.</p>
+
+<h2>What is curve fitting in trading?</h2>
+<p>Picture a student who gets a copy of last year&rsquo;s test with the answers. They memorize every answer and score 100. Then they sit this year&rsquo;s test, with new questions, and fail. They never learned the subject. They learned one test.</p>
+<p>Curve fitting is the same thing with a trading strategy. Past price data is full of random wiggles that will never repeat. If you add enough rules and settings, you can build a strategy that dodges every past loss and catches every past winner. But it is matching the random wiggles, not a real pattern. When new data shows up, the wiggles are different, and the strategy has nothing left. People also call this overfitting. Same idea.</p>
+
+<h2>How a strategy gets curve fit</h2>
+<p>Nobody sets out to do it. It creeps in one small, reasonable-sounding change at a time.</p>
+<ol>
+<li>You test a simple idea, like buying when price breaks above the morning high. It makes a little money with some ugly losing stretches.</li>
+<li>You notice most of the losers came on Mondays, so you add a rule to skip Mondays.</li>
+<li>You try a moving average filter. A 20 period line does nothing, but a 37 period line looks great, so you keep 37.</li>
+<li>You move the stop from 10 points to 13 because 13 happened to avoid three big losers.</li>
+</ol>
+<p>Each step makes the past look better. Every one of them was chosen by looking at the answers. After ten rounds of this, the backtest looks beautiful and tells you almost nothing about tomorrow.</p>
+
+<h2>Warning signs your strategy is curve fit</h2>
+<p>These are the red flags I check for before I trust any result.</p>
+<ul>
+<li><strong>Odd, exact settings.</strong> If the strategy only works with a 37 period average and falls apart at 35 or 40, that is a fluke, not an edge. Real edges still work when you nudge the settings a little.</li>
+<li><strong>Too many rules.</strong> Every extra rule is another chance to memorize the past. If you need eight conditions to line up, be suspicious.</li>
+<li><strong>A results line that is too smooth.</strong> Real trading has losing streaks. A strategy that almost never loses for long usually has not met new data yet.</li>
+<li><strong>Rules with no reason behind them.</strong> If you cannot explain in one plain sentence why a rule should work, it is probably just fitting noise.</li>
+<li><strong>It only works on one market or one stretch of time.</strong> If it makes money on one year of one chart and loses everywhere else, the past got lucky, not you.</li>
+</ul>
+
+<h2>How I avoid curve fitting</h2>
+<p>You cannot get rid of it completely. Any time you look at past data, you are tempted. But a few habits keep it in check.</p>
+<p><strong>I hide some data from myself.</strong> Before I build anything, I split the history in two. I build and tweak only on the first part. The second part stays locked away until the end. Then I run the finished strategy on it exactly once. If it falls apart on data it has never seen, I have my answer. The key is that you only get one honest look. If you go back and tweak after seeing the locked part, you have just curve fit to that too.</p>
+<p><strong>I start from a reason, not a search.</strong> I want an idea that makes sense before I test it, like &ldquo;big moves often keep going after the market opens.&rdquo; Then the test checks the idea. Running thousands of setting combos and keeping the best one is the opposite. With enough tries, something always looks great by pure chance.</p>
+<p><strong>I keep it simple.</strong> Fewer rules means fewer ways to memorize noise. I wrote about this in <a href='/blog/why-simple-trading-strategies-work.html'>why simple trading strategies work</a>. A plain rule that is a little profitable across many markets beats a clever one that is very profitable on one chart.</p>
+<p><strong>I test the neighbors.</strong> If a 20 period setting works, I check 15 and 25 too. If the results stay roughly similar, good. If they swing wildly, the 20 was luck.</p>
+<p><strong>I expect the real thing to be worse.</strong> Even a clean backtest leaves out real costs like fees and slippage. I plan for live results to come in below the test, and I size small at first. My full process is in <a href='/blog/how-to-backtest-a-trading-strategy.html'>how to backtest a trading strategy</a>.</p>
+
+<h2>Why this matters more than finding the next strategy</h2>
+<p>Most traders lose money, and a lot of them lose it while holding a strategy that looked great on paper. Curve fitting is dangerous because it feels like progress. Every tweak makes the numbers look better, so you feel more confident right before reality hits.</p>
+<p>If you want to trade for years, not weeks, learning to distrust your own perfect backtest is one of the most useful skills you can build. It is a big part of how I think about <a href='/trading-for-a-living.html'>trading for a living</a>, and it applies the same on a funded account, where a strategy that breaks can cost you the account fast. If that is your path, my <a href='/prop-firm-trading.html'>prop firm trading</a> guide covers how I handle risk there.</p>
+<p>A boring strategy that survives new data is worth more than a perfect one that only works on the past. Be suspicious of anything that looks too good. Usually it is.</p>
+          <h2>Common questions</h2>
+          <h3>What is curve fitting in trading?</h3>
+          <p>Curve fitting is tuning a strategy so closely to past price data that it matches random noise instead of a real pattern. It looks great in a backtest and usually fails on new data.</p>
+          <h3>Is curve fitting the same as overfitting?</h3>
+          <p>Yes, traders use the two terms for the same problem. Both mean a strategy that memorized the past instead of learning something that repeats.</p>
+          <h3>How do you know if a trading strategy is overfit?</h3>
+          <p>Watch for oddly exact settings that break when nudged, lots of rules, a results line with almost no losing streaks, and rules you cannot explain. The best test is running it once on data you kept hidden while building it.</p>
+          <h3>How do you avoid curve fitting a backtest?</h3>
+          <p>Start from an idea that makes sense, keep the rules few, test nearby settings, and save part of your data for one final untouched check. Then expect live results to come in worse than the test.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/how-to-backtest-a-trading-strategy.html">How to Backtest a Trading Strategy</a></li>
+            <li><a href="/blog/why-simple-trading-strategies-work.html">Why Simple Trading Strategies Work</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>

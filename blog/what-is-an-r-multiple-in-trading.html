@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Is an R-Multiple in Trading? Measure Trades in Risk | Josh Molnar</title>
+  <meta name="description" content="What is an R-multiple in trading? A plain-English guide to measuring every trade in units of risk, with simple examples and how to track it." />
+  <link rel="canonical" href="https://joshmolnar.com/blog/what-is-an-r-multiple-in-trading.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What Is an R-Multiple in Trading? Measure Trades in Risk" />
+  <meta property="og:description" content="A 300 dollar win can be a bad trade. Here is the one number I use to judge every trade honestly." />
+  <meta property="og:url" content="https://joshmolnar.com/blog/what-is-an-r-multiple-in-trading.html" />
+  <meta property="og:image" content="https://joshmolnar.com/assets/blog/what-is-an-r-multiple-in-trading.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Is an R-Multiple in Trading? Measure Trades in Risk" />
+  <meta name="twitter:description" content="A 300 dollar win can be a bad trade. Here is the one number I use to judge every trade honestly." />
+  <meta name="twitter:image" content="https://joshmolnar.com/assets/blog/what-is-an-r-multiple-in-trading.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What Is an R-Multiple in Trading? Measure Trades in Risk",
+    "image": "https://joshmolnar.com/assets/blog/what-is-an-r-multiple-in-trading.jpg",
+    "description": "What is an R-multiple in trading? A plain-English guide to measuring every trade in units of risk, with simple examples and how to track it.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "mainEntityOfPage": "https://joshmolnar.com/blog/what-is-an-r-multiple-in-trading.html",
+    "author": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar", "url": "https://joshmolnar.com/" },
+    "publisher": { "@type": "Person", "@id": "https://joshmolnar.com/#person", "name": "Josh Molnar" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does 1R mean in trading?", "acceptedAnswer": {"@type": "Answer", "text": "1R is the amount of money you would lose if your trade hits its stop loss. It is the unit you use to measure every result on that trade."}}, {"@type": "Question", "name": "How do you calculate an R-multiple?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the profit or loss of the trade by your 1R, the amount you risked. Making twice your risk is +2R, and losing exactly your risk is minus 1R."}}, {"@type": "Question", "name": "Is a 2R trade good?", "acceptedAnswer": {"@type": "Answer", "text": "A single 2R win means you made twice what you risked, but one trade proves nothing. What matters is your average R across many trades taken the same way."}}, {"@type": "Question", "name": "Why use R-multiples instead of dollars?", "acceptedAnswer": {"@type": "Answer", "text": "R puts every trade on the same ruler no matter your account size or market. It also exposes broken rules fast, because any loss much worse than minus 1R means something went wrong."}}, {"@type": "Question", "name": "Who created the R-multiple?", "acceptedAnswer": {"@type": "Answer", "text": "The idea was made popular by trading coach Van Tharp in his book Trade Your Way to Financial Freedom."}}]}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/">Josh <span>Molnar</span></a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+      <ul id="nav">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/trading-for-a-living.html">Trading</a></li>
+        <li><a href="/bitcoin-daily.html">Bitcoin Daily</a></li>
+        <li><a href="/blog/" class="active">Blog</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a class="cta-secondary" href="https://bitcoindaily.app" rel="noopener">Work with me</a></li>
+        <li><a class="cta" href="https://bitcoindaily.vip" rel="noopener">Trade with me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" style="border-bottom:none">
+      <div class="wrap">
+        <article class="post">
+          <h1>What Is an R-Multiple in Trading? Measure Trades in Risk</h1>
+          <div class="meta">By Josh Molnar &middot; December 2026 &middot; 6 min read</div>
+
+          <figure class="post-hero">
+            <img src="/assets/blog/what-is-an-r-multiple-in-trading.jpg" alt="Branded card explaining the R-multiple in trading, measuring each trade in units of risk" />
+          </figure>
+<p>If you only track your trading results in dollars, you are reading the scoreboard wrong. A 300 dollar win sounds great until you learn the trader risked 1,500 dollars to get it. That is why I measure every trade I take with one simple number. It is called the R-multiple, and once you understand what an R-multiple in trading is, you will never look at a profit or loss the same way again.</p>
+
+<h2>What is an R-multiple in trading?</h2>
+<p>R stands for risk. Before you enter a trade, you decide where your stop loss goes. The amount of money you would lose if price hits that stop is your <strong>1R</strong>. That is your unit of measurement.</p>
+<p>Your R-multiple is simply your result divided by that unit. Make twice what you risked and the trade is a 2R win. Lose exactly what you planned to lose and it is a 1R loss, written as minus 1R. The idea was made popular by the trading coach Van Tharp in his book <em>Trade Your Way to Financial Freedom</em>, and it is still the cleanest way I know to judge a trade.</p>
+
+<h2>A simple R-multiple example</h2>
+<p>Say you buy something at 100 dollars and put your stop at 95. You are risking 5 dollars per share. That 5 dollars is 1R.</p>
+<ul>
+<li>Price runs to 110 and you sell. You made 10 dollars, which is two of your 5 dollar units. That is <strong>+2R</strong>.</li>
+<li>Price falls to 95 and your stop fills. You lost 5 dollars, one full unit. That is <strong>&minus;1R</strong>.</li>
+<li>Price drifts to 102.50 and you get out early. You made half a unit. That is <strong>+0.5R</strong>.</li>
+</ul>
+<p>Notice that the share count never mattered. Whether you bought 10 shares or 1,000, the R-multiple is the same. That is the whole point.</p>
+
+<h2>Why I track R instead of dollars</h2>
+<p>Dollars lie to you in a few quiet ways. Your account grows, so a normal win today looks bigger than a normal win last year. You trade different markets, so a futures win and a crypto win are hard to compare. And on a big day your brain remembers the dollar amount, not whether you followed your plan.</p>
+<p>R fixes all of that. Every trade gets put on the same ruler. A 2R win is a 2R win on a small account, a big account, or a funded account. When I review my week, I am not asking how much money I made. I am asking how many R I made, and whether each trade did what my plan said it should.</p>
+<p>It also makes your risk honest. If you see a minus 3R loss in your log, something broke. You moved your stop, skipped it, or sized too big. A clean loss is minus 1R, or close to it once you count a little slippage. Anything much worse is a rule problem, not a market problem.</p>
+
+<h2>How R-multiples tell you if a strategy works</h2>
+<p>Here is where it gets powerful. Write down the R-multiple of every trade for a long stretch, then add them up and divide by the number of trades. That gives you the average R per trade. This is what traders call <a href='/blog/what-is-trading-expectancy.html'>expectancy</a>, and it answers the only question that really matters. On average, does this way of trading make or lose money each time I use it?</p>
+<p>Picture two traders. One wins 70 percent of the time but averages about +0.3R on wins and &minus;1R on losses. The other wins only 40 percent of the time but averages +2R on wins and &minus;1R on losses. Do the math and the first trader is slowly losing, while the second is slowly winning. Win rate alone would have fooled you. R tells the truth. I dig into that tradeoff more in <a href='/blog/win-rate-vs-risk-reward.html'>win rate vs risk reward</a>.</p>
+<p>One warning. A handful of trades proves nothing. Ten trades with a great average R can be pure luck. You need a lot of trades, taken the same way, before the number means much.</p>
+
+<h2>How to start using R-multiples today</h2>
+<ol>
+<li><strong>Set your stop before you enter.</strong> No stop, no 1R, no measurement. This is non-negotiable.</li>
+<li><strong>Write down 1R in dollars</strong> for each trade. If you use fixed risk per trade, this number barely changes.</li>
+<li><strong>Record the result in R</strong> when you exit. Result divided by 1R, rounded to one decimal is fine.</li>
+<li><strong>Review in R, not dollars.</strong> Weekly totals, average R, your biggest losses in R. Look for anything worse than minus 1R and ask why.</li>
+</ol>
+<p>A simple spreadsheet works. So does any trading journal that lets you add a column. If you are building one from scratch, my guide on <a href='/blog/how-to-keep-a-trading-journal.html'>how to keep a trading journal</a> walks through the setup.</p>
+
+<h2>R-multiples on prop firm accounts</h2>
+<p>If you trade <a href='/prop-firm-trading.html'>prop firm accounts</a>, thinking in R is even more useful. Every firm gives you a loss limit, and when you know your 1R, you know exactly how many full losses you can take before you hit it. If your daily limit is five times your 1R, you know five clean losses ends your day. That turns a scary rule into a plain number you can plan around.</p>
+<p>None of this makes a strategy profitable. Most traders lose money, and a nice spreadsheet will not change that. What R does is show you the truth about your trading faster and more clearly than dollars ever will. That is the foundation of anything I would call <a href='/trading-for-a-living.html'>trading for a living</a>. Measure honestly first. Everything else comes after.</p>
+          <h2>Common questions</h2>
+          <h3>What does 1R mean in trading?</h3>
+          <p>1R is the amount of money you would lose if your trade hits its stop loss. It is the unit you use to measure every result on that trade.</p>
+          <h3>How do you calculate an R-multiple?</h3>
+          <p>Divide the profit or loss of the trade by your 1R, the amount you risked. Making twice your risk is +2R, and losing exactly your risk is minus 1R.</p>
+          <h3>Is a 2R trade good?</h3>
+          <p>A single 2R win means you made twice what you risked, but one trade proves nothing. What matters is your average R across many trades taken the same way.</p>
+          <h3>Why use R-multiples instead of dollars?</h3>
+          <p>R puts every trade on the same ruler no matter your account size or market. It also exposes broken rules fast, because any loss much worse than minus 1R means something went wrong.</p>
+          <h3>Who created the R-multiple?</h3>
+          <p>The idea was made popular by trading coach Van Tharp in his book Trade Your Way to Financial Freedom.</p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/what-is-trading-expectancy.html">What Is Trading Expectancy?</a></li>
+            <li><a href="/blog/win-rate-vs-risk-reward.html">Win Rate vs Risk Reward</a></li>
+          </ul>
+          <p>I trade and teach this for a living. I post free breakdowns on <a href="https://www.instagram.com/bitcoin.daily/" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@BitcoinDailyTV" rel="noopener">YouTube</a>, and you can trade alongside me and the community at <a href="https://bitcoindaily.vip" rel="noopener">bitcoindaily.vip</a>. For one-on-one help, <a href="https://bitcoindaily.app" rel="noopener">work with me directly</a>.</p>
+          <p><em>Nothing here is financial advice. Trading carries a real risk of loss and most traders lose money. Never trade money you cannot afford to lose.</em></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <div>&copy; 2026 Josh Molnar &middot; Full-Time Trader &amp; Founder of Bitcoin Daily</div>
+      <div><a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/contact.html">Contact</a></div>
+    </div>
+  </footer>
+</body>
+</html>
